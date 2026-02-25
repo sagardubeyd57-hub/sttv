@@ -1,0 +1,418 @@
+import { useState } from "react";
+import { Search, Menu, User, ShoppingCart, Heart, Star, Phone, Mail, MapPin } from "lucide-react";
+
+const WoodSellingWebsite = () => {
+  const [cartItems, setCartItems] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const addToCart = () => {
+    setCartItems(cartItems + 1);
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header */}
+      <header className="bg-amber-900 text-white">
+        <div className="container mx-auto px-4 py-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/93852f4a-3b36-43e7-9ab4-c5c40c99b4f6.png" 
+                alt="Woodcraft logo featuring a stylized tree with detailed grain texture" 
+                className="rounded-lg"
+              />
+              <h1 className="text-xl font-bold">Woodcraft Wonders</h1>
+            </div>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center space-x-8">
+              <a href="#" className="hover:text-amber-200 transition-colors">Home</a>
+              <a href="#" className="hover:text-amber-200 transition-colors">Products</a>
+              <a href="#" className="hover:text-amber-200 transition-colors">Custom Orders</a>
+              <a href="#" className="hover:text-amber-200 transition-colors">About</a>
+              <a href="#" className="hover:text-amber-200 transition-colors">Contact</a>
+            </nav>
+
+            {/* Header Actions */}
+            <div className="flex items-center space-x-4">
+              <button className="p-2 hover:bg-amber-800 rounded-lg">
+                <Search size={20} />
+              </button>
+              <button className="p-2 hover:bg-amber-800 rounded-lg">
+                <User size={20} />
+              </button>
+              <button className="p-2 hover:bg-amber-800 rounded-lg relative">
+                <ShoppingCart size={20} />
+                {cartItems > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                    {cartItems}
+                  </span>
+                )}
+              </button>
+              <button 
+                className="md:hidden p-2 hover:bg-amber-800 rounded-lg"
+                onClick={( 3000000000) => setMobileMenuOpen(!mobileMenuOpen)}
+              >
+                <Menu size={20} />
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Navigation */}
+          {mobileMenuOpen && (
+            <nav className="md:hidden mt-4 pb-4">
+              <div className="flex flex-col space-y-3">
+                <a href="#" className="py-2 px-4 hover:bg-amber-800 rounded">Home</a>
+                <a href="#" className="py-2 px-4 hover:bg-amber-800 rounded">Products</a>
+                <a href="#" className="py-2 px-4 hover:bg-amber-800 rounded">Custom Orders</a>
+                <a href="#" className="py-2 px-4 hover:bg-amber-800 rounded">About</a>
+                <a href="#" className="py-2 px-4 hover:bg-amber-800 rounded">Contact</a>
+              </div>
+            </nav>
+          )}
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative bg-amber-50 py-20">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center">
+            <div className="md:w-1/2 mb-8 md:mb-0">
+              <h2 className="text-4xl md:text-5xl font-bold text-amber-900 mb-4">
+                Premium Quality Wood Products
+              </h2>
+              <p className="text-lg text-amber-700 mb-6">
+                Discover handcrafted wood furniture and decor made from sustainably sourced materials. 
+                Each piece tells a story of craftsmanship and natural beauty.
+              </p>
+              <div className="flex space-x-4">
+                <button className="bg-amber-700 text-white px-8 py-3 rounded-lg hover:bg-amber-600 transition-colors">
+                  Shop Now
+                </button>
+                <button className="border-2 border-amber-700 text-amber-700 px-8 py-3 rounded-lg hover:bg-amber-700 hover:text-white transition-colors">
+                  Custom Order
+                </button>
+              </div>
+            </div>
+            <div className="md:w-1/2">
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/45935c7d-85c1-43c2-929b-c3b2976fc420.png" 
+                alt="Beautiful wooden dining table with natural grain patterns and elegant chairs in a modern setting" 
+                className="rounded-lg shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-amber-900 mb-4">Featured Products</h2>
+            <p className="text-amber-700">Handpicked selection of our finest wood creations</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Product 1 */}
+            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0f71d3b6-8a5f-49ab-925e-209679a01c5e.png" 
+                alt="Solid oak dining table with rich brown finish and sturdy construction" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="font-semibold text-lg">Solid Oak Dining Table</h3>
+                  <button className="text-gray-400 hover:text-red-500">
+                    <Heart size={20} />
+                  </button>
+                </div>
+                <div className="flex items-center mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="text-amber-400 fill-current" />
+                  ))}
+                  <span className="ml-2 text-sm text-gray-600">(24)</span>
+                </div>
+                <p className="text-amber-700 font-bold text-xl mb-4">$899.99</p>
+                <button 
+                  onClick={addToCart}
+                  className="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            {/* Product 2 */}
+            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eceb62c5-91a1-4c47-9683-d6c6b27fb8a7.png" 
+                alt="Walnut bookshelf with multiple shelves and elegant dark wood grain" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="font-semibold text-lg">Walnut Bookshelf</h3>
+                  <button className="text-gray-400 hover:text-red-500">
+                    <Heart size={20} />
+                  </button>
+                </div>
+                <div className="flex items-center mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="text-amber-400 fill-current" />
+                  ))}
+                  <span className="ml-2 text-sm text-gray-600">(18)</span>
+                </div>
+                <p className="text-amber-700 font-bold text-xl mb-4">$649.99</p>
+                <button 
+                  onClick={addToCart}
+                  className="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            {/* Product 3 */}
+            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/43395bab-04d4-4f9f-80c4-0a147e2f901b.png" 
+                alt="Teak wood coffee table with smooth surface and modern minimalist design" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="font-semibold text-lg">Teak Coffee Table</h3>
+                  <button className="text-gray-400 hover:text-red-500">
+                    <Heart size={20} />
+                  </button>
+                </div>
+                <div className="flex items-center mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="text-amber-400 fill-current" />
+                  ))}
+                  <span className="ml-2 text-sm text-gray-600">(32)</span>
+                </div>
+                <p className="text-amber-700 font-bold text-xl mb-4">$459.99</p>
+                <button 
+                  onClick={addToCart}
+                  className="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            {/* Product 4 */}
+            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ea9cb92a-a514-4c53-ad3f-2f61d55227f7.png" 
+                alt="Cherry wood rocking chair with curved arms and comfortable cushion" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="font-semibold text-lg">Cherry Rocking Chair</h3>
+                  <button className="text-gray-400 hover:text-red-500">
+                    <Heart size={20} />
+                  </button>
+                </div>
+                <div className="flex items-center mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="text-amber-400 fill-current" />
+                  ))}
+                  <span className="ml-2 text-sm text-gray-600">(15)</span>
+                </div>
+                <p className="text-amber-700 font-bold text-xl mb-4">$329.99</p>
+                <button 
+                  onClick={addToCart}
+                  className="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sustainability Section */}
+      <section className="py-16 bg-amber-50">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center">
+            <div className="md:w-1/2 mb-8 md:mb-0">
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c6c9bd9f-5c7a-4969-9ac7-5119d6595397.png" 
+                alt="Sustainable forest management showing healthy trees and proper harvesting techniques" 
+                className="rounded-lg shadow-lg"
+              />
+            </div>
+            <div className="md:w-1/2 md:pl-12">
+              <h2 className="text-3xl font-bold text-amber-900 mb-4">Sustainable Sourcing</h2>
+              <p className="text-amber-700 mb-4">
+                We are committed to environmental responsibility. All our wood comes from sustainably 
+                managed forests certified by the Forest Stewardship Council (FSC).
+              </p>
+              <ul className="space-y-2">
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
+                  <span>Ethically sourced materials</span>
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
+                  <span>Carbon-neutral shipping</span>
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
+                  <span>Waste reduction practices</span>
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
+                  <span>Local artisan partnerships</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-amber-900 mb-4">Customer Reviews</h2>
+            <p className="text-amber-700">What our customers say about our products</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-amber-50 p-6 rounded-lg">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={16} className="text-amber-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-amber-700 mb-4">
+                "The quality of the wood is exceptional. Our dining table is not only beautiful but also incredibly sturdy. 
+                Perfect for family gatherings!"
+              </p>
+              <div className="flex items-center">
+                <img 
+                  src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/65b54ba6-bb3a-4372-8aac-0b7141b37904.png" 
+                  alt="Portrait of satisfied customer Sarah Johnson smiling" 
+                  className="rounded-full mr-3"
+                />
+                <div>
+                  <p className="font-semibold">Sarah Johnson</p>
+                  <p className="text-sm text-amber-600">Verified Customer</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-amber-50 p-6 rounded-lg">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={16} className="text-amber-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-amber-700 mb-4">
+                "I ordered a custom bookshelf and the craftsmanship exceeded my expectations. 
+                The attention to detail is remarkable."
+              </p>
+              <div className="flex items-center">
+                <img 
+                  src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eab4cef8-a40a-42d7-b564-d037bbded280.png" 
+                  alt="Portrait of happy customer Michael Chen with glasses" 
+                  className="rounded-full mr-3"
+                />
+                <div>
+                  <p className="font-semibold">Michael Chen</p>
+                  <p className="text-sm text-amber-600">Verified Customer</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-amber-50 p-6 rounded-lg">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={16} className="text-amber-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-amber-700 mb-4">
+                "The sustainable practices drew me to this company, but the quality kept me coming back. 
+                Beautiful pieces that last generations."
+              </p>
+              <div className="flex items-center">
+                <img 
+                  src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/01e7c977-92b6-44e8-8c61-443599e7b1bb.png" 
+                  alt="Portrait of eco-conscious customer Emily Rodriguez" 
+                  className="rounded-full mr-3"
+                />
+                <div>
+                  <p className="font-semibold">Emily Rodriguez</p>
+                  <p className="text-sm text-amber-600">Verified Customer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-amber-900 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <h3 className="text-xl font-bold mb-4">Woodcraft Wonders</h3>
+              <p className="text-amber-200">
+                Premium quality wood furniture and decor crafted with passion and sustainability in mind.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-amber-200 hover:text-white">Home</a></li>
+                <li><a href="#" className="text-amber-200 hover:text-white">Shop</a></li>
+                <li><a href="#" className="text-amber-200 hover:text-white">Custom Orders</a></li>
+                <li><a href="#" className="text-amber-200 hover:text-white">About Us</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Customer Service</h4>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-amber-200 hover:text-white">Shipping & Returns</a></li>
+                <li><a href="#" className="text-amber-200 hover:text-white">Care Instructions</a></li>
+                <li><a href="#" className="text-amber-200 hover:text-white">FAQ</a></li>
+                <li><a href="#" className="text-amber-200 hover:text-white">Contact</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Contact Info</h4>
+              <div className="space-y-2">
+                <div className="flex items-center">
+                  <Phone size={16} className="mr-2" />
+                  <span className="text-amber-200">(555) 123-4567</span>
+                </div>
+                <div className="flex items-center">
+                  <Mail size={16} className="mr-2" />
+                  <span className="text-amber-200">info@woodcraftwonders.com</span>
+                </div>
+                <div className="flex items-start">
+                  <MapPin size={16} className="mr-2 mt-1" />
+                  <span className="text-amber-200">123 Forest Lane<br />Woodville, WA 98001</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-amber-800 mt-8 pt-8 text-center">
+            <p className="text-amber-200">© 2024 Woodcraft Wonders. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
